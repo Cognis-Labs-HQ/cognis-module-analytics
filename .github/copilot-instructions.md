@@ -81,7 +81,7 @@ Do not install or use Playwright; use existing browser tooling or a standalone C
 
 Every UI-facing component must be covered by a page- or URL-bound tutorial through the host's public `ui:tutorials` contract. Cover the actual pages, controls, menus, dialogs and embedded surfaces users encounter, including administrator-only and optional states. Keep coverage with the owning component and use role restrictions, conditions and dependencies so inaccessible or unavailable stages are excluded from the path and total count.
 
-Write consistent user-first walkthroughs: explain the user's goal, prerequisites, useful actions and expected outcome using the real controls. Prefer meaningful task sequences over a list of labels. Do not expose implementation details or add irrelevant reassurances about permissions or actions the guide does not perform. Use the host's shared presentation, localized copy in all four supported languages, lifecycle cleanup and safe interaction/navigation guards; never make destructive changes merely to demonstrate a feature. When an exercise requires a server-backed action, include its submit or refresh control and wait for the owner’s successful rendered result. Selection changes and clicks alone do not prove completion; cover pending work, failures, retry and teardown without advancing on stale results.
+Write consistent user-first walkthroughs: explain the user's goal, prerequisites, useful actions and expected outcome using the real controls. Prefer meaningful task sequences over a list of labels. Do not expose implementation details or add irrelevant reassurances about permissions or actions the guide does not perform. Use the host's shared presentation, localized copy in all four supported languages, lifecycle cleanup and safe interaction/navigation guards; never make destructive changes merely to demonstrate a feature.
 
 Set each step's `highlightNext` flag deliberately: use `true` when the user must choose Next or Finish to continue an explanation, and `false` for steps completed by an event or wait condition. Review branches, conditional controls, empty states, audience-specific counts, replay, restart, keyboard operation and reduced-motion behavior through the public contracts.
 
@@ -127,7 +127,7 @@ npm run check:manifest
 git diff --check
 ```
 
-Use the repository Prettier configuration: four-space indentation, double quotes in JavaScript, and trailing commas in multiline structures. Avoid tabs and trailing whitespace. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
+Use the repository Prettier configuration: four spaces per indentation level (soft tabs), double quotes in JavaScript, and trailing commas in multiline structures. Never use literal tab characters for indentation; avoid trailing whitespace. Markdown and generated lockfiles retain their formatter conventions. Never wrap imports in `try`/`catch`. Do not add AI reasoning, session notes, or process commentary to product-facing files.
 
 ## Changelog entries
 
@@ -152,3 +152,7 @@ Treat ctx as the backbone of every supported server and browser action. Extend d
 Template guidance baseline: [492b85b](https://github.com/Cognis-Labs-HQ/cognis-module-template/commit/492b85b4db5fdf4728cc517f665f28675a772110).
 
 Keep aggregate reporting and module-owned activity records separate. Preserve administrator authorization and never expose raw account identifiers in reports.
+
+### Additional requirements
+
+When an exercise requires a server-backed action, include its submit or refresh control and wait for the owner’s successful rendered result. Selection changes and clicks alone do not prove completion; cover pending work, failures, retry and teardown without advancing on stale results.
