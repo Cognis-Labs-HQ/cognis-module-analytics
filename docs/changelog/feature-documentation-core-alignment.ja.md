@@ -40,3 +40,4 @@ Info、使用例、技術情報を、マニフェストで宣言する完全な�
 - [d6f2060](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/d6f2060e9b2c06821febc6bc94fc4798b5f4cae2)
 - [44c7fc6](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/44c7fc6b349718ccee1fc1e8f63f29479a0474a5)
 - [53ed596](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/53ed596f1fcaede0f2ba17699167e74bc9d73aa4)
+- [7809a08](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/7809a089fc4a7f221b5b8b467df5e4c5b417705f)
