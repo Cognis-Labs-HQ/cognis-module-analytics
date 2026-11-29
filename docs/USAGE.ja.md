@@ -8,11 +8,12 @@
 
 ## 使用例
 
-Administration の Analytics を開き、集計期間を選んでから更新し、期間に応じたグラフを確認します。
+1. 管理者としてログインし、管理画面 → 分析を開きます。
+2. 7日、30日、90日の期間を選んで更新を押します。グラフとレポートの取得が完了してから結果を読みます。
+3. アカウント総数、有効なアカウント、直近7日の活動、30日間利用されていないアカウント、役割別集計を日別登録グラフと比較します。イベント集計に含まれるのはAnalyticsへ送信された記録であり、Cognisの全操作履歴ではありません。
+4. 最近のイベントを確認します。更新が失敗した場合は同じ操作から再試行できます。期間の選択だけでは読み込み済みレポートは更新されません。
 
-Cognis 管理画面の **Analytics** セクションを開くと、アカウント総数、有効アカウント、過去 7 日間のアクティビティ、30 日間の休眠、ロール分布、登録傾向、イベント合計、最近のイベントを確認できます。7、30、または 90 日の期間を選択し、表示を更新してください。
-
-同じ契約を CLI から利用できます。
+管理者用のインストール済みコマンドでも同じレポートを取得できます。
 
 ```sh
 cognisctl modules:analytics:metrics
@@ -21,28 +22,14 @@ cognisctl modules:analytics:eventSummary 30
 cognisctl modules:analytics:activityLog 20
 ```
 
-任意の JSON メタデータを付けてモジュール所有イベントを記録します。
+管理者イベントを記録して確認する例です。
 
 ```sh
 cognisctl modules:analytics:activityLog:record report_exported '{"format":"csv"}'
+cognisctl modules:analytics:activityLog 1
 ```
 
-認可されたクライアントは HTTP API を直接利用できます。
-
-```http
-GET /api/v1/modules/analytics/metrics?days=30
-GET /api/v1/modules/analytics/series?days=30
-GET /api/v1/modules/analytics/type-summary?days=30
-GET /api/v1/modules/analytics/activity-log?limit=20
-POST /api/v1/modules/analytics/activity-log
-Content-Type: application/json
-
-{"eventType":"report_exported","meta":{"format":"csv"}}
-```
-
-書き込みが成功すると、生成されたイベント ID と HTTP `201` が返ります。イベントメタデータに秘密情報、認証情報、メッセージ本文、または機微な個人データを含めないでください。
-
-管理画面の分析フィルターとグラフを紹介します。管理者セッションとサーバー接続が必要です。
+この例は機密ではないメタデータ付きのモジュールイベントを保存します。エクスポートしたファイルを調べたり外部分析サービスへ送信したりしません。活動ログの件数を省略すると、該当する全記録を要求します。
 
 ## 期待される結果
 

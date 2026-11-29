@@ -8,11 +8,12 @@ Masuk sebagai administrator setelah modul diaktifkan. Layanan basis data dan aku
 
 ## Contoh
 
-Buka Analytics di Administration, pilih rentang laporan, lalu segarkan sebelum membaca grafik berdasarkan waktu.
+1. Masuk sebagai administrator dan buka Administration → Analytics.
+2. Pilih rentang laporan 7, 30, atau 90 hari lalu tekan Segarkan. Tunggu permintaan grafik dan laporan selesai sebelum membaca hasilnya.
+3. Bandingkan jumlah akun, akun aktif, aktivitas tujuh hari, akun tidak aktif selama 30 hari, dan pembagian peran dengan grafik pendaftaran harian. Ringkasan peristiwa hanya mencakup catatan yang dikirim ke Analytics, bukan seluruh tindakan Cognis.
+4. Periksa peristiwa terbaru. Setelah penyegaran gagal, kontrol tetap tersedia untuk mencoba lagi; mengganti rentang saja tidak memperbarui laporan yang sudah dimuat.
 
-Buka bagian **Analytics** di Administrasi Cognis untuk melihat jumlah akun, akun aktif, aktivitas tujuh hari, dormansi 30 hari, distribusi peran, tren pendaftaran, total peristiwa, dan peristiwa terbaru. Pilih rentang 7, 30, atau 90 hari lalu segarkan tampilan untuk memperbarui laporan berbasis waktu.
-
-Gunakan kontrak yang sama melalui CLI:
+Perintah administrator terpasang menyediakan laporan yang sama:
 
 ```sh
 cognisctl modules:analytics:metrics
@@ -21,28 +22,14 @@ cognisctl modules:analytics:eventSummary 30
 cognisctl modules:analytics:activityLog 20
 ```
 
-Catat peristiwa milik modul dengan metadata JSON opsional:
+Catat peristiwa administrator lalu baca hasilnya:
 
 ```sh
 cognisctl modules:analytics:activityLog:record report_exported '{"format":"csv"}'
+cognisctl modules:analytics:activityLog 1
 ```
 
-Klien yang berwenang dapat memakai API HTTP secara langsung:
-
-```http
-GET /api/v1/modules/analytics/metrics?days=30
-GET /api/v1/modules/analytics/series?days=30
-GET /api/v1/modules/analytics/type-summary?days=30
-GET /api/v1/modules/analytics/activity-log?limit=20
-POST /api/v1/modules/analytics/activity-log
-Content-Type: application/json
-
-{"eventType":"report_exported","meta":{"format":"csv"}}
-```
-
-Penulisan yang berhasil mengembalikan HTTP `201` beserta ID peristiwa yang dibuat. Jangan masukkan rahasia, kredensial, isi pesan, atau data pribadi sensitif ke metadata peristiwa.
-
-Alur memperkenalkan filter analitik dan grafik administrasi. Sesi administrator dan koneksi server diperlukan.
+Contoh ini menyimpan peristiwa modul dengan metadata yang tidak rahasia. Tidak ada berkas ekspor yang diperiksa atau dikirim ke layanan analitik eksternal. Menghilangkan batas log aktivitas meminta seluruh catatan yang cocok.
 
 ## Hasil yang Diharapkan
 

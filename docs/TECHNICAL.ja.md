@@ -1,6 +1,6 @@
 # 技術情報
 
-利用分析 の公開インターフェース、設定、ライフサイクルを説明します。
+Analyticsは管理者向けのアカウント統計とモジュール固有の活動記録を扱います。アカウント情報は認証機能から取得し、独自のイベントはモジュールのDBに保存します。
 
 ## インターフェース
 
@@ -24,19 +24,27 @@ UI 文字列はモジュール所有のドイツ語、英語、インドネシ�
 
 - `GET /api/v1/modules/analytics/metrics?days=<n>`: 日数の既定値は30で、1〜365の整数のみ指定できます。不正な値は自動補正せず400を返します。
 - `GET /api/v1/modules/analytics/series?days=<n>` は期間内の UTC 日付ごとに `{ date, count }` を返し、同じ `days` 規則を使用します。
-- `GET /api/v1/modules/analytics/type-summary?days=<n>` は `{ total, uniqueActors, byType }` を返します。`event-summary` は同等の互換ルートです。ブラウザー UI は、`event` を含む URL を遮断するプライバシーフィルターを避けるため `type-summary` を使用します。
+- `GET /api/v1/modules/analytics/type-summary?days=<n>` は `{ total, uniqueActors, byType }` を返します。`/api/v1/modules/analytics/event-summary` は同等の互換ルートです。ブラウザー UI は、`event` を含む URL を遮断するプライバシーフィルターを避けるため `type-summary` を使用します。
 - `GET /api/v1/modules/analytics/activity-log?limit=<n>`: limitを省略すると一致するすべてのイベントを返します。指定する場合は正の安全な整数とし、その値を正確に適用します。不正な値は400を返します。
 - `POST /api/v1/modules/analytics/activity-log` は `{ eventType, meta }` を受け取ります。UTF-8 JSON 本文は 16 KiB まで、`eventType` はトリム後 64 文字までで、`meta` は配列ではないオブジェクトの場合だけ保存されます。
+
+### インストール済みコマンドの構文
+
+```text
+cognisctl modules:analytics:metrics
+cognisctl modules:analytics:series [days]
+cognisctl modules:analytics:activityLog [limit]
+cognisctl modules:analytics:eventSummary [days]
+cognisctl modules:analytics:activityLog:record <event-type> [meta-json]
+```
+
+`POST /api/v1/modules/analytics/activity` は認証済みユーザー用の独立した収集ルートです。8 KiB以内の `{eventId, eventType, occurredAt, meta}` を受け付けます。`eventId` はUUIDv4、`eventType` は64文字以下の小文字識別子です。時刻は過去7日から未来5分までです。メタデータは `component`、`action`、`result`、`count`、`durationMs` のスカラーだけで、文字列の長さを制限し、数値は有限である必要があります。サーバーは検証済みIDからアカウントのダイジェストを取得します。同じ再送はイベントを保持し、同じIDの異なる内容は `409` となります。
+
+上記の報告・管理者ログは `admin`、収集は通常の `user` を要求します。管理者が作るログはactorがnull、ユーザー収集はアカウントのダイジェストを保存します。どちらもクライアント指定のアカウントIDを受け入れません。
 
 ## 設定
 
 Analytics はモジュール設定フォームを宣言しません。集計期間や明示的な一覧件数は要求への入力であり、永続設定ではありません。アカウント集計は `auth:accountStore`、モジュールのイベントは `db:executor` を使います。
-
-### 開発者向け構成とホストの責任範囲
-
-新しいモジュールは[cognis-module-template](https://github.com/Cognis-Labs-HQ/cognis-module-template)から作成し、このリポジトリでは`AGENTS.md`に記載されたテンプレート版の指針に従います。`bootstrap.js`はライフサイクルの調整、`api/index.js`はctx依存関係の接続、`api/routes/<domain>/index.js`はHTTP処理、`api/reuse/`は再利用するサーバーコードを担当します。ブラウザー機能は`ui/`、スタイルは`ui/styles/`、再利用するマークアップは`ui/templates/`、翻訳された文書は`docs/TECHNICAL.<locale>.md`に配置します。過去のリリース記録は`docs/changelog/`に置き、パッケージのハッシュ対象から除外します。対応しない任意の領域は作成しません。
-
-公開ctx機能と宣言されたフローを利用し、Cognis内部や他のモジュールをインポートしないでください。ダッシュボードの機能・ナビゲーション提供スクリプトは`mountProvider(scopedUiCtx)`を公開し、所有するリソースの終了処理を返します。インポート時にモジュールの動作を登録してはいけません。ホストは無効化時に機能、フローフック、リスナー、提供状態を解除し、再有効化時にキャッシュ済みスクリプトを再マウントします。設定・管理画面のファクトリーと認証フッターの記述子は、それぞれの公開ホスト契約に従います。独立したテスト用実装で契約を検証し、構成チェックを実行し、最後のパッケージ変更後にハッシュを更新して、公開前にlint、テスト、マニフェスト検証を実行してください。
 
 ## 動作
 
@@ -103,8 +111,6 @@ Analytics はホストの送信キューに `protectOnClose: false` を指定し
 
 プロバイダーテストでは公開契約、4 言語の翻訳、利用条件、失敗時の後処理、未対応ホストバージョンの拒否を確認します。
 
-ホスト共通の待ち行列でフローティング操作を提供します。初回は次へ・完了のみで中止やスキップはなく、再実行では最後の表示ステップより前にスキップを使えます。最初の表示ステップの後から再開始できます。内容の更新後も完了を維持します。明示的な highlightNext は説明ステップの呼吸するようなアニメーションだけを有効にし、動きを減らす設定では停止します。各段階は表示順に沿って異なる実操作を強調します。ガイドは現在の画面に結び付き、空や省略可能な状態を扱い、移動や所有者解除で後処理を行います。
-
 ### グラフを読む前に更新
 
 期間を選び、「更新」を押すまでを期間設定の練習として案内します。すべてのレポート取得とレスポンスの解析が成功し、レポートを描画してから次へ進みます。選択の変更だけでは進まず、取得の失敗やセクションを閉じた後の処理完了でも進みません。失敗した場合は操作を再試行でき、更新中は期間の選択と更新ボタンを一時的に無効にします。
@@ -119,6 +125,4 @@ Analytics はホストの送信キューに `protectOnClose: false` を指定し
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### 名前の検証
-
-`npm test` はローカルの構文木検出器で、bootstrap、スクリプト、テスト、フィクスチャを含むバインディング名を検証します。構文解析エラーがある場合、検証は失敗します。回帰検証用フィクスチャは、宣言、引数、プライベートメンバー、TypeScript の型アサーション、有効な型専用名を検証します。共通方針は[ホストの命名標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md#バインディング名)を参照してください。 `args`、`db`、LDAP の `dn` などの一般用語は独立した名前に使用できます。上流の型やメソッドを含む複合名では `DatabaseExecutor`、`createDatabaseExecutor`、`baseDistinguishedName` などと省略語を展開し、所有する API の宣言、エクスポート、呼び出し元は同じ正規名に統一します。名前を変えるだけのエクスポート別名は検証に失敗します。 測定単位（`ms`、`sec`、`px`、`rad`、`deg`）は `INVITE_EXPIRY_MS` や `widthPx` などの複合名でも短縮形を維持し、他の複合省略語は引き続き展開します。
+- [ホストのモジュール・文書標準](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.ja.md)

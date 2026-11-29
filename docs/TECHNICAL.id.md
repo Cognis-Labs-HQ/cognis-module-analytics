@@ -1,6 +1,6 @@
 # Referensi Teknis
 
-Antarmuka publik, konfigurasi, dan siklus hidup Analitik.
+Analytics menggabungkan laporan kesehatan akun administrator dengan catatan aktivitas milik modul. Fakta akun berasal dari Authentication; peristiwa khusus disimpan di basis data modul.
 
 ## Antarmuka
 
@@ -20,13 +20,27 @@ Teks UI berasal dari sumber daya XML modul dalam bahasa Jerman, Inggris, Indones
 
 ### API HTTP
 
-Semua rute memerlukan peran `admin`.
+Rute laporan dan peristiwa khusus berikut memerlukan peran `admin`.
 
 - `GET /api/v1/modules/analytics/metrics?days=<n>`: Rentang hari default adalah 30 dan harus berupa bilangan bulat dari 1 hingga 365; nilai tidak valid menghasilkan 400, bukan dibatasi diam-diam.
 - `GET /api/v1/modules/analytics/series?days=<n>` mengembalikan satu titik `{ date, count }` per tanggal UTC dalam rentang dengan aturan `days` yang sama.
-- `GET /api/v1/modules/analytics/type-summary?days=<n>` mengembalikan `{ total, uniqueActors, byType }`. Jalur `event-summary` adalah rute kompatibilitas yang setara; UI browser memakai `type-summary` untuk menghindari filter privasi yang memblokir URL berisi `event`.
+- `GET /api/v1/modules/analytics/type-summary?days=<n>` mengembalikan `{ total, uniqueActors, byType }`. Jalur `/api/v1/modules/analytics/event-summary` adalah rute kompatibilitas yang setara; UI browser memakai `type-summary` untuk menghindari filter privasi yang memblokir URL berisi `event`.
 - `GET /api/v1/modules/analytics/activity-log?limit=<n>`: Tanpa limit, semua peristiwa yang cocok dikembalikan. Limit eksplisit harus berupa bilangan bulat positif yang aman dan diterapkan tepat; nilai tidak valid menghasilkan 400.
 - `POST /api/v1/modules/analytics/activity-log` menerima `{ eventType, meta }`. Body JSON UTF-8 dibatasi 16 KiB, `eventType` dipangkas dan dibatasi 64 karakter, dan `meta` hanya disimpan jika berupa objek non-array.
+
+### Sintaks perintah terpasang
+
+```text
+cognisctl modules:analytics:metrics
+cognisctl modules:analytics:series [days]
+cognisctl modules:analytics:activityLog [limit]
+cognisctl modules:analytics:eventSummary [days]
+cognisctl modules:analytics:activityLog:record <event-type> [meta-json]
+```
+
+`POST /api/v1/modules/analytics/activity` adalah rute pemasukan terpisah untuk pengguna terautentikasi. Rute ini menerima `{eventId, eventType, occurredAt, meta}` maksimal 8 KiB. `eventId` harus UUIDv4; `eventType` adalah pengenal huruf kecil maksimal 64 karakter. Waktu maksimal tujuh hari sebelumnya atau lima menit mendatang. Metadata hanya mengizinkan nilai skalar `component`, `action`, `result`, `count`, dan `durationMs`, dengan string berbatas dan angka berhingga. Server memperoleh digest akun dari identitas terverifikasi. Pengulangan yang cocok mempertahankan peristiwa; penggunaan ulang bertentangan menghasilkan `409`.
+
+Rute laporan dan log administrator di atas memerlukan `admin`; pemasukan memerlukan `user` biasa. Catatan administrator memakai aktor null, sedangkan pemasukan pengguna menyimpan digest akun. Kedua antarmuka tidak menerima identitas akun pilihan klien.
 
 ## Konfigurasi
 
@@ -99,10 +113,6 @@ Hook `analytics:deleteAccountActivity` yang terikat siklus hidup memperluas `dep
 
 [Tutorial terpandu](TECHNICAL.id.md)
 
-Pengujian penyedia memeriksa kontrak publik, keempat terjemahan, aturan ketersediaan, pembersihan saat gagal, dan penolakan versi host yang tidak didukung.
-
-Host bersama menyediakan aksi mengambang melalui antreannya. Kunjungan awal menawarkan Berikutnya/Selesai tanpa Batal atau Lewati; pemutaran ulang menawarkan Lewati sebelum tahap terlihat terakhir. Mulai Ulang Tutorial muncul setelah tahap terlihat pertama. Penyelesaian tetap berlaku setelah pembaruan konten. Flag highlightNext hanya mengaktifkan animasi berdenyut untuk penjelasan; pengurangan gerakan menonaktifkannya. Setiap tahap menyorot kontrol nyata berbeda sesuai urutan UI. Panduan tetap terikat ke tampilan aktif, menangani keadaan kosong dan opsional, serta membersihkan sumber daya saat navigasi atau pelepasan pemilik.
-
 ### Segarkan sebelum membaca grafik
 
 Latihan rentang waktu mencakup pemilihan rentang dan menekan Segarkan. Tutorial hanya berlanjut setelah semua permintaan laporan dan penguraian respons berhasil serta laporan ditampilkan. Mengubah pilihan saja, permintaan yang gagal, atau menutup bagian tidak melanjutkan tutorial. Setelah penyegaran gagal, kontrol dapat digunakan untuk mencoba lagi; selama penyegaran berlangsung, pilihan rentang dan tombol Segarkan dinonaktifkan sementara.
@@ -117,6 +127,4 @@ Pelaporan agregat memerlukan otorisasi administrator. Penerimaan aktivitas terau
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Validasi nama
-
-`npm test` memeriksa nama binding dengan detektor pohon sintaks lokal, termasuk bootstrap, skrip, pengujian, dan fixture. Kesalahan penguraian menggagalkan validasi. Fixture regresi mencakup deklarasi, parameter, anggota privat, penegasan tipe TypeScript, dan nama khusus tipe yang sah. Lihat [standar penamaan host](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.id.md#nama-binding) untuk kebijakan bersama. Istilah lazim seperti `args`, `db`, dan LDAP `dn` diperbolehkan sebagai nama mandiri. Nama gabungan, termasuk tipe dan metode upstream, memakai kata lengkap seperti `DatabaseExecutor`, `createDatabaseExecutor`, dan `baseDistinguishedName`; API milik komponen memakai satu nama kanonis pada deklarasi, ekspor, dan pemanggil. Alias ekspor yang hanya mengganti nama menggagalkan validasi. Token satuan ukuran (`ms`, `sec`, `px`, `rad`, `deg`) tetap disingkat dalam nama gabungan seperti `INVITE_EXPIRY_MS` dan `widthPx`; singkatan gabungan lainnya tetap diperluas.
+- [Standar modul dan dokumentasi host](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.id.md)

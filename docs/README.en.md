@@ -4,7 +4,10 @@ Review account activity and module-owned event reports without a third-party ana
 
 ## What You Can Do
 
-Administrators can inspect account totals, registration trends, activity periods and recorded event summaries.
+- See account totals, enabled accounts, recent activity, dormancy and role distribution.
+- Compare daily registrations over a chosen period and inspect recent recorded events.
+- Refresh reports on demand. Reports stay inside Cognis rather than using a third-party analytics service.
+- Distinguish account statistics from module-submitted events; the event list is not a complete audit trail of every action.
 
 ## Before You Start
 

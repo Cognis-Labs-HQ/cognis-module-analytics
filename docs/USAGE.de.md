@@ -8,11 +8,12 @@ Melden Sie sich nach Aktivierung des Moduls als Administrator an. Vollständige 
 
 ## Beispiele
 
-Öffnen Sie Analytics in der Administration, wählen Sie einen Berichtszeitraum und aktualisieren Sie zeitabhängige Diagramme vor dem Lesen.
+1. Als Administrator anmelden und Administration → Analysen öffnen.
+2. Einen Zeitraum von 7, 30 oder 90 Tagen wählen und Aktualisieren drücken. Vor der Auswertung auf den Abschluss der Diagramm- und Berichtsanfragen warten.
+3. Kontosummen, aktivierte Konten, Aktivität der letzten sieben Tage, Inaktivität seit 30 Tagen und Rollenverteilung mit dem täglichen Registrierungsdiagramm vergleichen. Ereignisberichte enthalten nur an Analytics übermittelte Datensätze, nicht jede Cognis-Aktion.
+4. Die letzten Ereignisse prüfen. Nach einem fehlgeschlagenen Abruf bleiben die Bedienelemente für einen erneuten Versuch verfügbar; die Auswahl eines Zeitraums allein aktualisiert keinen abgeschlossenen Bericht.
 
-Öffnen Sie den Bereich **Analytics** in der Cognis-Administration, um Kontosummen, aktivierte Konten, Aktivität der letzten sieben Tage, Inaktivität seit 30 Tagen, Rollenverteilung, Registrierungstrends, Ereignissummen und aktuelle Ereignisse zu prüfen. Wählen Sie einen Zeitraum von 7, 30 oder 90 Tagen und aktualisieren Sie die Ansicht.
-
-Dieselben Verträge sind über die CLI verfügbar:
+Installierte Administratorbefehle liefern dieselben Berichte:
 
 ```sh
 cognisctl modules:analytics:metrics
@@ -21,28 +22,14 @@ cognisctl modules:analytics:eventSummary 30
 cognisctl modules:analytics:activityLog 20
 ```
 
-Zeichnen Sie ein modul-eigenes Ereignis mit optionalen JSON-Metadaten auf:
+Ein Administratorereignis erfassen und anschließend lesen:
 
 ```sh
 cognisctl modules:analytics:activityLog:record report_exported '{"format":"csv"}'
+cognisctl modules:analytics:activityLog 1
 ```
 
-Ein autorisierter Client kann die HTTP-API direkt verwenden:
-
-```http
-GET /api/v1/modules/analytics/metrics?days=30
-GET /api/v1/modules/analytics/series?days=30
-GET /api/v1/modules/analytics/type-summary?days=30
-GET /api/v1/modules/analytics/activity-log?limit=20
-POST /api/v1/modules/analytics/activity-log
-Content-Type: application/json
-
-{"eventType":"report_exported","meta":{"format":"csv"}}
-```
-
-Ein erfolgreiches Schreiben gibt HTTP `201` mit der erzeugten Ereignis-ID zurück. Metadaten dürfen keine Geheimnisse, Zugangsdaten, Nachrichteninhalte oder sensiblen personenbezogenen Daten enthalten.
-
-Der Ablauf erklärt Analysefilter und Diagramm in der Administration. Er erfordert eine Administratorsitzung und eine Serververbindung.
+Das Beispiel speichert ein Modulereignis mit nicht geheimen Metadaten. Es liest keine exportierte Datei und überträgt sie nicht an einen externen Analysedienst. Ohne Begrenzung fordert das Ereignisprotokoll alle passenden Datensätze an.
 
 ## Erwartete Ergebnisse
 

@@ -1,6 +1,6 @@
 {
     "name": "@cognis/module-analytics",
-    "version": "2.2.14",
+    "version": "2.2.15",
     "private": false,
     "type": "module",
     "scripts": {

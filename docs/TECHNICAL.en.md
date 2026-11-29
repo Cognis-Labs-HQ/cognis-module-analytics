@@ -1,6 +1,6 @@
 # Technical Reference
 
-Public interfaces, configuration and lifecycle of Analytics.
+Analytics combines administrator account-health reports with module-owned activity records. Account facts come from Authentication; custom events stay in the module database.
 
 ## Interfaces
 
@@ -20,13 +20,27 @@ UI strings come from the module's German, English, Indonesian, and Japanese XML 
 
 ### HTTP API
 
-All routes require the `admin` role.
+The following reporting and custom-event routes require the `admin` role.
 
 - `GET /api/v1/modules/analytics/metrics?days=<n>`: Days default to 30 and must be whole numbers from 1 to 365; invalid values return 400 instead of being clamped.
 - `GET /api/v1/modules/analytics/series?days=<n>` returns one `{ date, count }` point per UTC date in the requested range. It uses the same `days` rules.
-- `GET /api/v1/modules/analytics/type-summary?days=<n>` returns `{ total, uniqueActors, byType }`. The `event-summary` path is an equivalent compatibility route; browser UI uses `type-summary` to avoid privacy filters that block URLs containing `event`.
+- `GET /api/v1/modules/analytics/type-summary?days=<n>` returns `{ total, uniqueActors, byType }`. The `/api/v1/modules/analytics/event-summary` path is an equivalent reporting route; browser UI uses `type-summary` to avoid privacy filters that block URLs containing `event`.
 - `GET /api/v1/modules/analytics/activity-log?limit=<n>`: An omitted limit returns all matching events. An explicit limit must be a positive safe integer and is applied exactly; invalid values return 400.
 - `POST /api/v1/modules/analytics/activity-log` accepts `{ eventType, meta }`. The UTF-8 JSON body is limited to 16 KiB, `eventType` is trimmed and capped at 64 characters, and `meta` is stored only when it is a non-array object.
+
+### Installed command syntax
+
+```text
+cognisctl modules:analytics:metrics
+cognisctl modules:analytics:series [days]
+cognisctl modules:analytics:activityLog [limit]
+cognisctl modules:analytics:eventSummary [days]
+cognisctl modules:analytics:activityLog:record <event-type> [meta-json]
+```
+
+`POST /api/v1/modules/analytics/activity` is a separate authenticated-user ingestion route. It accepts `{eventId, eventType, occurredAt, meta}` within 8 KiB. `eventId` must be a UUIDv4; `eventType` is a lowercase identifier of at most 64 characters. Timestamps may be at most seven days old or five minutes ahead. Metadata permits only scalar `component`, `action`, `result`, `count` and `durationMs` values, with bounded strings and finite numbers. The server derives the account digest from verified identity. A matching retry preserves the event; conflicting reuse returns `409`.
+
+The reporting and administrator activity-log routes above require `admin`; ingestion requires the normal `user` role. Administrator-created activity-log records use a null actor, while authenticated ingestion stores the account digest. Neither interface accepts a client-supplied account identity.
 
 ## Configuration
 
@@ -89,10 +103,6 @@ Analytics registers its delivery owner with `protectOnClose: false` on the host 
 
 The scoped `analytics:deleteAccountActivity` hook extends `deprovision-user` at `cleanup-dependencies`. After a persisted account deletion, it waits for schema readiness and deletes only events whose account digest matches the deleted identity, using the same SHA-256 derivation as authenticated ingestion. Other accounts and anonymous administrator events remain intact. Disable, archive and rejected deletion requests retain activity. Failures are logged and propagated; scoped host teardown removes the hook before re-enable.
 
-Provider tests check the public contract, all four translations, availability rules, rollback and rejection of unsupported host versions.
-
-The shared host provides queued floating actions. First visits offer Next/Finish without Cancel or Skip; replays offer Skip before the last visible step. Restart Tutorial appears after the first visible step. Completion survives content updates. Explicit highlightNext flags enable only a breathing animation for explanatory steps; reduced motion disables it. Each stage highlights a distinct rendered control in UI order. Guides stay bound to the current view, handle empty and optional states, and release their resources on navigation or owner removal.
-
 ### Refresh Before Reading The Chart
 
 The reporting-window exercise covers both choosing a range and pressing Refresh. It advances only after all report requests and response parsing succeed and the report is rendered. Changing the selector alone, a failed request or closing the section cannot advance it. Failed refreshes leave the controls available for retry; active refreshes temporarily disable the range and Refresh controls.
@@ -103,7 +113,7 @@ Aggregate reporting requires administrator authorization. Authenticated activity
 
 ### Persistence and privacy
 
-Account metrics read the public `auth:accountStore` capability; the module does not copy account records. Custom events are stored in the module-owned `sample_analytics_events` table with an ID, event type, optional account ID, serialized metadata, and creation timestamp. Current API-created events use a null account ID. Recent-event responses omit metadata, while summaries aggregate event type and non-null actor counts.
+Account metrics read the public `auth:accountStore` capability; the module does not copy account records. Custom events are stored in the module-owned `sample_analytics_events` table with an ID, event type, optional account ID, serialized metadata, and creation timestamp. Administrator activity-log writes use a null account ID; authenticated ingestion records the account digest. Recent-event responses omit metadata, while summaries aggregate event type and non-null actor counts.
 
 The module does not contact an external analytics provider. Operators remain responsible for defining appropriate event names, minimizing metadata, applying retention requirements to the module-owned table, and limiting administrative access.
 
@@ -113,6 +123,4 @@ The module does not contact an external analytics provider. Operators remain res
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Naming validation
-
-`npm test` checks binding names with the local syntax-tree detector, including bootstrap, scripts, tests and fixtures. Parsing errors fail validation. The detector regression fixtures cover declarations, parameters, private members, TypeScript assertions and legitimate type-only names. See the [host naming standard](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md#binding-names) for the shared policy. Conventional vocabulary such as `args`, `db` and LDAP `dn` is accepted as standalone names. Composite identifiers, including upstream types and methods, use expanded words such as `DatabaseExecutor`, `createDatabaseExecutor` and `baseDistinguishedName`; owned APIs use one canonical name across declarations, exports and callers. Naming-only export aliases fail validation. Measurement-unit tokens (`ms`, `sec`, `px`, `rad`, `deg`) stay abbreviated within composites, such as `INVITE_EXPIRY_MS` and `widthPx`; other composite abbreviations still expand.
+- [Host module and documentation standards](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.en.md)

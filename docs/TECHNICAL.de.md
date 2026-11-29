@@ -1,6 +1,6 @@
 # Technische Referenz
 
-Öffentliche Schnittstellen, Konfiguration und Lebenszyklus von Analysen.
+Analytics verbindet Administratorberichte zum Kontozustand mit moduleigenen Aktivitätsdaten. Kontodaten stammen aus der Authentifizierung, eigene Ereignisse aus der Moduldatenbank.
 
 ## Schnittstellen
 
@@ -8,13 +8,27 @@ Das Analytics-Modul stellt Cognis-Administratoren datenschutzbewusste Einblicke 
 
 ### HTTP-API
 
-Alle Routen erfordern die Rolle `admin`.
+Die folgenden Berichts- und benutzerdefinierten Ereignisrouten erfordern `admin`.
 
 - `GET /api/v1/modules/analytics/metrics?days=<n>`: Der Standardzeitraum beträgt 30 Tage. Zulässig sind ganze Zahlen von 1 bis 365; ungültige Werte liefern 400 statt einer stillen Begrenzung.
 - `GET /api/v1/modules/analytics/series?days=<n>` liefert je UTC-Datum im Zeitraum einen Punkt `{ date, count }` und verwendet dieselben `days`-Regeln.
-- `GET /api/v1/modules/analytics/type-summary?days=<n>` liefert `{ total, uniqueActors, byType }`. Der Pfad `event-summary` ist eine gleichwertige Kompatibilitätsroute; die Browser-UI nutzt `type-summary`, um Datenschutzfilter für URLs mit `event` zu vermeiden.
+- `GET /api/v1/modules/analytics/type-summary?days=<n>` liefert `{ total, uniqueActors, byType }`. Der Pfad `/api/v1/modules/analytics/event-summary` ist eine gleichwertige Berichtsroute; die Browser-UI nutzt `type-summary`, um Datenschutzfilter für URLs mit `event` zu vermeiden.
 - `GET /api/v1/modules/analytics/activity-log?limit=<n>`: Ohne Limit werden alle passenden Ereignisse geliefert. Ein angegebenes Limit muss eine positive sichere Ganzzahl sein und wird exakt angewendet; ungültige Werte liefern 400.
 - `POST /api/v1/modules/analytics/activity-log` akzeptiert `{ eventType, meta }`. Der UTF-8-JSON-Body ist auf 16 KiB begrenzt, `eventType` wird bereinigt und auf 64 Zeichen begrenzt, und `meta` wird nur als Objekt gespeichert, das kein Array ist.
+
+### Syntax installierter Befehle
+
+```text
+cognisctl modules:analytics:metrics
+cognisctl modules:analytics:series [days]
+cognisctl modules:analytics:activityLog [limit]
+cognisctl modules:analytics:eventSummary [days]
+cognisctl modules:analytics:activityLog:record <event-type> [meta-json]
+```
+
+`POST /api/v1/modules/analytics/activity` ist ein eigener Endpunkt für authentifizierte Nutzer. Er nimmt `{eventId, eventType, occurredAt, meta}` innerhalb von 8 KiB an. `eventId` muss UUIDv4 sein; `eventType` ist ein kleingeschriebener Bezeichner mit höchstens 64 Zeichen. Zeitangaben dürfen maximal sieben Tage zurück oder fünf Minuten vorausliegen. Metadaten erlauben nur skalare Werte für `component`, `action`, `result`, `count` und `durationMs`, mit begrenzten Zeichenketten und endlichen Zahlen. Der Server leitet den Kontodigest aus verifizierter Identität ab. Identische Wiederholungen erhalten das Ereignis; widersprüchliche Wiederverwendung liefert `409`.
+
+Die oben genannten Berichts- und Administrator-Protokollrouten erfordern `admin`, die Erfassung die normale Rolle `user`. Administratorereignisse verwenden einen leeren Akteur, authentifizierte Erfassung den Kontodigest. Keine Schnittstelle akzeptiert eine clientseitig gesetzte Kontoidentität.
 
 ## Konfiguration
 
@@ -75,12 +89,6 @@ Kontometriken und Registrierungsserien verwenden `auth:accountStore.list()` und 
 
 HTTP-Operationen laufen über moduleigene ctx-Abläufe mit Validierung, Ausführung und Darstellung. Tests führen diese Stufen aus und verhindern Persistenz bei fehlgeschlagener Validierung oder Schemainitialisierung.
 
-### Mitwirkendenstruktur und Zuständigkeit des Hosts
-
-Neue Module beginnen mit [cognis-module-template](https://github.com/Cognis-Labs-HQ/cognis-module-template); dieses Repository folgt der in `AGENTS.md` festgehaltenen Vorlagenrevision. `bootstrap.js` orchestriert den Lebenszyklus, `api/index.js` verdrahtet ctx-Abhängigkeiten, `api/routes/<domain>/index.js` enthält HTTP-Handler und `api/reuse/` wiederverwendbaren Servercode. Browserfunktionen liegen unter `ui/`, Styles unter `ui/styles/`, wiederverwendbare Vorlagen unter `ui/templates/` und lokalisierte Dokumentation unter `docs/TECHNICAL.<locale>.md`. Historische Veröffentlichungen liegen in `docs/changelog/` und werden nicht gehasht. Nicht unterstützte optionale Bereiche entfallen.
-
-Öffentliche ctx-Fähigkeiten und deklarierte Abläufe nutzen; niemals Cognis-Interna oder benachbarte Module importieren. Dashboard-Anbieter für Fähigkeiten und Navigation exportieren `mountProvider(scopedUiCtx)` und geben Aufräumfunktionen für eigene Ressourcen zurück. Importe registrieren kein Modulverhalten. Der Host entfernt Fähigkeiten, Ablauf-Hooks, Listener und Anbieterzustand beim Deaktivieren und bindet zwischengespeicherte Anbieter beim erneuten Aktivieren neu ein. Einstellungen, Administration und Anmeldefußzeilen folgen ihren jeweiligen dokumentierten Host-Verträgen. Diese Verträge mit eigenständigen Testdoubles prüfen, die ausführbare Strukturprüfung ausführen, Hashes nach der letzten Paketänderung erneuern und vor der Veröffentlichung Lint, Tests und Manifestprüfung ausführen.
-
 ### Übertragung und Zustimmung
 
 Analytics erfasst authentifizierte Aktivitäten über `POST /api/v1/modules/analytics/activity` und den Browserablauf `analytics:recordActivity`. Kontogebundene Idempotenzschlüssel verhindern Duplikate; ursprüngliche Zeiten bleiben erhalten. Navigation und vorgemerkte Study-Aktionen liefern nur sichere skalare Metadaten (`component`, `action`, `result`, `count`, `durationMs`); andere Daten werden vor dem Speichern abgelehnt. Berichte verwenden Konto-Hashes. Deaktivieren entfernt Handler und Listener.
@@ -94,12 +102,6 @@ Analytics registriert seinen Übertragungsanbieter mit `protectOnClose: false` i
 ### Kontobezogene Bereinigung
 
 Der lebenszyklusgebundene Hook `analytics:deleteAccountActivity` erweitert `deprovision-user` in `cleanup-dependencies`. Nach einer gespeicherten Kontolöschung wartet er auf die Schemainitialisierung und löscht nur Ereignisse mit dem passenden Kontohash. Dafür verwendet er dieselbe SHA-256-Ableitung wie die authentifizierte Erfassung. Andere Konten und anonyme Administratorereignisse bleiben erhalten. Deaktivierung, Archivierung und abgelehnte Löschanfragen behalten die Aktivitäten bei. Fehler werden protokolliert und weitergegeben; der Host entfernt den Hook beim Beenden des Modulkontexts vor einer erneuten Aktivierung.
-
-### Geführtes Tutorial
-
-Anbietertests prüfen den öffentlichen Vertrag, alle vier Übersetzungen, Verfügbarkeitsregeln, Fehlerbereinigung und die Ablehnung nicht unterstützter Host-Versionen.
-
-Der gemeinsame Host stellt schwebende Aktionen über seine Warteschlange bereit. Erstbesuche bieten Weiter/Fertig ohne Abbrechen oder Überspringen; Wiederholungen bieten Überspringen vor dem letzten sichtbaren Schritt. Neustart erscheint nach dem ersten sichtbaren Schritt. Abschlüsse bleiben nach Inhaltsänderungen gültig. Ausdrückliche highlightNext-Angaben aktivieren nur die Atemanimation für Erklärungen; reduzierte Bewegung deaktiviert sie. Jeder Schritt hebt ein anderes reales Bedienelement in UI-Reihenfolge hervor. Anleitungen bleiben an die aktuelle Ansicht gebunden, behandeln leere und optionale Zustände und räumen bei Navigation oder Besitzerentfernung auf.
 
 ### Vor dem Lesen des Diagramms aktualisieren
 
@@ -121,6 +123,4 @@ Das Modul kontaktiert keinen externen Analyseanbieter. Betreiber sind für geeig
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Namensprüfung
-
-`npm test` prüft Bindungsnamen mit dem lokalen Syntaxbaumdetektor einschließlich Bootstrap, Skripten, Tests und Testdaten. Syntaxfehler lassen die Prüfung fehlschlagen. Die Regressionstestfälle decken Deklarationen, Parameter, private Mitglieder, TypeScript-Typzusicherungen und zulässige reine Typnamen ab. Die gemeinsamen Regeln beschreibt der [Namensstandard des Hosts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md#bindungsnamen). Übliche Begriffe wie `args`, `db` und LDAP-`dn` sind als eigenständige Namen zulässig. Zusammengesetzte Bezeichner einschließlich übernommener Typen und Methoden schreiben Wörter aus, etwa `DatabaseExecutor`, `createDatabaseExecutor` und `baseDistinguishedName`; eigene APIs verwenden denselben kanonischen Namen in Deklarationen, Exporten und Aufrufern. Reine Umbenennungsaliase für Exporte lassen die Prüfung fehlschlagen. Maßeinheiten (`ms`, `sec`, `px`, `rad`, `deg`) bleiben in zusammengesetzten Namen wie `INVITE_EXPIRY_MS` und `widthPx` abgekürzt; andere Kurzformen werden weiterhin ausgeschrieben.
+- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)

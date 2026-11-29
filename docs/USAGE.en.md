@@ -8,11 +8,12 @@ Sign in as an administrator after the module is enabled. Database and account se
 
 ## Examples
 
-Open Analytics in Administration, choose a reporting range and refresh before reading time-dependent charts.
+1. Sign in as an administrator and open Administration → Analytics.
+2. Choose a 7-, 30- or 90-day reporting range and press Refresh. Wait for the chart and report requests to finish before reading the results.
+3. Compare account totals, enabled accounts, seven-day activity, 30-day dormancy and role distribution with the daily registration chart. Event summaries describe only records submitted to Analytics; they are not a history of every Cognis operation.
+4. Read recent events for the selected view. A failed refresh leaves the controls available to retry; changing the range alone does not refresh a completed report.
 
-Open the **Analytics** section in Cognis Administration to review account totals, enabled accounts, seven-day activity, 30-day dormancy, role distribution, registration trends, event totals, and recent events. Select a 7-, 30-, or 90-day range and refresh the view to update the time-dependent reports.
-
-Query the same contracts with the CLI:
+The installed administrator commands provide the same reports:
 
 ```sh
 cognisctl modules:analytics:metrics
@@ -21,28 +22,14 @@ cognisctl modules:analytics:eventSummary 30
 cognisctl modules:analytics:activityLog 20
 ```
 
-Record a module-owned event with optional JSON metadata:
+To record an administrator event and then read it:
 
 ```sh
 cognisctl modules:analytics:activityLog:record report_exported '{"format":"csv"}'
+cognisctl modules:analytics:activityLog 1
 ```
 
-An authorized client can use the HTTP API directly:
-
-```http
-GET /api/v1/modules/analytics/metrics?days=30
-GET /api/v1/modules/analytics/series?days=30
-GET /api/v1/modules/analytics/type-summary?days=30
-GET /api/v1/modules/analytics/activity-log?limit=20
-POST /api/v1/modules/analytics/activity-log
-Content-Type: application/json
-
-{"eventType":"report_exported","meta":{"format":"csv"}}
-```
-
-A successful event write returns HTTP `201` with the generated event ID. Do not place secrets, credentials, message contents, or sensitive personal data in event metadata.
-
-The play introduces the administration analytics filters and chart. It requires an administrator session and a server connection.
+This example records a module event with non-secret metadata. It does not inspect an exported file or send it to an external analytics service. Omitting the activity-log limit requests all matching records.
 
 ## Expected Results
 

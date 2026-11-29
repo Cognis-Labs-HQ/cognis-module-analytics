@@ -4,7 +4,10 @@ Tinjau aktivitas akun dan laporan peristiwa milik modul tanpa layanan analitik p
 
 ## Yang Dapat Anda Lakukan
 
-Administrator dapat memeriksa jumlah akun, tren pendaftaran, periode aktivitas, dan ringkasan peristiwa tercatat.
+- Lihat jumlah akun, akun aktif, aktivitas terbaru, akun tidak aktif, dan pembagian peran.
+- Bandingkan pendaftaran harian pada rentang pilihan dan periksa peristiwa yang dicatat.
+- Segarkan laporan sesuai kebutuhan; laporan tetap di Cognis tanpa layanan analitik pihak ketiga.
+- Bedakan statistik akun dari peristiwa kiriman modul; daftar peristiwa bukan audit lengkap seluruh tindakan.
 
 ## Sebelum Memulai
 
