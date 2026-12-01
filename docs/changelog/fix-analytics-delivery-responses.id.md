@@ -10,3 +10,4 @@ Analytics hanya mengakui aktivitas antrean setelah menerima respons JSON berhasi
 
 - [221efac](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/221efac097286f2fe90809303620d35bfa873fef)
 - [84316b7](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/84316b71a2250f56b4c189ff612ccc83e6b9eec7)
+- [759b68e](https://github.com/Cognis-Labs-HQ/cognis-module-analytics/commit/759b68e228455ce78f7a8117172d9833bedf1dde)
