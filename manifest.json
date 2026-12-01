@@ -2,7 +2,7 @@
     "id": "analytics",
     "uuid": "e10c016f-8a15-5ec2-8188-c1657dfbe829",
     "name": "module.analytics.name",
-    "version": "2.1.12",
+    "version": "2.2.18",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [],
@@ -15,24 +15,60 @@
     "publisher": "Cognis Labs HQ",
     "files": [
         {
-            "path": ".github/DOCUMENTATION_TEMPLATE.de.md",
-            "sha256": "68da4be565d7fcd6caf74a6eeddd62ee35620063f4fb3c42128c23e98e4c7313"
-        },
-        {
-            "path": ".github/DOCUMENTATION_TEMPLATE.en.md",
-            "sha256": "0430dc1ef9233808219652e78e6079d3b6cf455f04818487e00fd7aa217a07fa"
-        },
-        {
-            "path": ".github/DOCUMENTATION_TEMPLATE.id.md",
-            "sha256": "a701f0f05180972949e4ac159e3d65656fc66b8d07aa72b3832aa312d711cd24"
-        },
-        {
-            "path": ".github/DOCUMENTATION_TEMPLATE.ja.md",
-            "sha256": "8fafead6e01dbab777528e72d1ce924ff3d8e0bd250d21a0a29116fe1ef7ed44"
-        },
-        {
             "path": ".github/copilot-instructions.md",
-            "sha256": "e7607c348e565b091d6b218aa7d62f59f551207a1d24e48672389f649e67adfc"
+            "sha256": "c22011cfab92a651e8e71b8bb6a79667bf35ceba3758fcfefde76dff9696b159"
+        },
+        {
+            "path": ".github/documentation/README.de.md",
+            "sha256": "cda70f5bddd9fde56183b1ce06a42122a560df1a71860a7b786f0a3bf5f2d7e2"
+        },
+        {
+            "path": ".github/documentation/README.en.md",
+            "sha256": "423742b235b77691ac44591ed944c8a708fe373477e4f725881044b4f9a3a188"
+        },
+        {
+            "path": ".github/documentation/README.id.md",
+            "sha256": "7c4c7799cf8c1caf5c7c1c87a90d7c2364d7c4475cc1b695d4a90fffbe022386"
+        },
+        {
+            "path": ".github/documentation/README.ja.md",
+            "sha256": "52ec2f1fa362131701c2e72871676337bb1aa06cdc3279aaf242a756f9865980"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.de.md",
+            "sha256": "658000c968689be71935468a030b6e8af0516733a290bd2b2e96d59d16666567"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.en.md",
+            "sha256": "d4cb0b92bc8126cbeea9797b42b1715204f2e40a648f6db5e8927ff752102e5d"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.id.md",
+            "sha256": "0c3d6adff39097303329b520042374fce36f6de160c19c53b1930134e36a2e10"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.ja.md",
+            "sha256": "25bb263cc8c55594bea1881ba9b010b48b2d319a664ff4c4702501513da0ab1e"
+        },
+        {
+            "path": ".github/documentation/USAGE.de.md",
+            "sha256": "5bbdccbdb263f323a05d44308687a6789a3ef785feef859b1aa1e77e520ee586"
+        },
+        {
+            "path": ".github/documentation/USAGE.en.md",
+            "sha256": "b6b6c47b1d5e1ef1d3278916268dd6cecf03d7c02f26de8ad53de0bf5ffc3858"
+        },
+        {
+            "path": ".github/documentation/USAGE.id.md",
+            "sha256": "64e0bba236a8134e865a303abbac411b867b437fe1c0987cd7493784f8f87f89"
+        },
+        {
+            "path": ".github/documentation/USAGE.ja.md",
+            "sha256": "99fa498d8d85fd98cc2aaa81b4ae81559ca9682df08585c68f4c563e7f618bbd"
+        },
+        {
+            "path": ".github/workflows/ci.yml",
+            "sha256": "09394d1e050580570bb4c77458521e6b55c0673b8c509d4ca648d061b148bcfa"
         },
         {
             "path": ".gitignore",
@@ -52,23 +88,23 @@
         },
         {
             "path": "README.de.md",
-            "sha256": "20f7ea1800694a447d75217379178315ad3ea2242c191294b1c03fe0942b5717"
+            "sha256": "dbdfeac6cf56ea9fd4226cc5d4146d23e699d1a23852362c4b8f922600dd348d"
         },
         {
             "path": "README.en.md",
-            "sha256": "1847438aa75b667ec81021f6933975be1df569d927c31da8908c014194c0c02b"
+            "sha256": "de96669b700e51fa3d9fb81ca4f8314989dc568b6041a603628fe9edcddad067"
         },
         {
             "path": "README.id.md",
-            "sha256": "4ffb661d1ca3e95c187efe2e0e88962a48a8b1cfb13c91d694b3b29505340f63"
+            "sha256": "b077a917613eb469bc4fd6bf4325f918c5608c7441d7dca4da3713eb0da2588e"
         },
         {
             "path": "README.ja.md",
-            "sha256": "fed470df8f154a26e1676f57f311a6159c81db12a678234bac4873fa5371c2da"
+            "sha256": "8afd4078778e9fc0baebfcff85a194740738fe83c8eb0729a698492cb909c7b1"
         },
         {
             "path": "api/index.js",
-            "sha256": "6de295a8c010bc0c432bc8c1ad04ed3b7b4c1d11a83225e553f4220eb992556f"
+            "sha256": "4e1c0da14f57e59ef5fc97acbd25d88af22a2006e835dcddd37472b59d8616eb"
         },
         {
             "path": "api/invalid-access.js",
@@ -84,7 +120,7 @@
         },
         {
             "path": "api/reuse/activity.js",
-            "sha256": "8b261ce2ae1e11b469b04156ff77f681a79490cfebb527ec5d0c6469a3c4bbec"
+            "sha256": "ef7721e120e629071e9fe87eed247252542a71568fc2941297a0f03b5874f202"
         },
         {
             "path": "api/routes/activity/index.js",
@@ -96,7 +132,7 @@
         },
         {
             "path": "api/store.js",
-            "sha256": "3bd6517d949c6030a4f3bd9f7bee26c191a7b7b764128065f973933f4b125d19"
+            "sha256": "a9a81f01140cdea12128d36cb202f1bcb1ca4de07895197ac8342b7c281774ad"
         },
         {
             "path": "api/tests/action-flows.test.js",
@@ -111,8 +147,32 @@
             "sha256": "d506fefbfaf17d954c4d2d44358af1770eb80a4ebb7630ac081a97b36bf6b931"
         },
         {
+            "path": "api/tests/documentation-content.test.js",
+            "sha256": "f135881a10789fb50857b1d8e4ebf3b36d4f13d5d7c071dc5248f456887cb53e"
+        },
+        {
+            "path": "api/tests/documentation-layout.test.js",
+            "sha256": "e126cfaee7b60f56d8540ed40c59956ad3350fd6e80f3b40b397bc8174bf6bcc"
+        },
+        {
+            "path": "api/tests/fixtures/authoring-markers.json",
+            "sha256": "20e91353e78ec7f824b9f1896537e296d9bf82f9461aa1c2360aaa2a86e578de"
+        },
+        {
+            "path": "api/tests/fixtures/documentation-content.json",
+            "sha256": "7343773012afa38cfdff150e001811f0accbef84f4cb96ab145f1499d6760193"
+        },
+        {
+            "path": "api/tests/fixtures/documentation.js",
+            "sha256": "f235da6994f8b9ee0e384582acff27b32c419c9ab0cb769ef99384ec0f5651a9"
+        },
+        {
+            "path": "api/tests/logging-boundary.test.js",
+            "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
+        },
+        {
             "path": "api/tests/module-structure.test.js",
-            "sha256": "45cd21b2b31873c1831e52e3a1cfe97c5e52318bd99cb18ded73d21c9c74c83b"
+            "sha256": "41296f85eb85d87e338955bd7ba22b0117a09f6f6b0681266a8e4de67849b8e2"
         },
         {
             "path": "api/tests/reuse/flow-runtime.js",
@@ -120,11 +180,11 @@
         },
         {
             "path": "api/tests/routes.test.js",
-            "sha256": "bc23808d32e6e3abaf8f701f04f0ad8eca02a19f559f12d3b43b3eeda9369d73"
+            "sha256": "ae122480384fabc98acae76a684e0eb5edacc0ace80dc7ab8f23912f35e8da76"
         },
         {
             "path": "api/tests/store.test.js",
-            "sha256": "af443d0af8e0335fd2b55f5457de49f836d977b0705712d3d4cada03982e9f9d"
+            "sha256": "c0cc4e2736b5552970cebecd64ce3406b3d9569035d101f62e8244896de3054e"
         },
         {
             "path": "assets/banner.png",
@@ -140,7 +200,7 @@
         },
         {
             "path": "cli/index.js",
-            "sha256": "62da4f2a99fc60f0dc8766d1a9fa844a7eff4867dbdbdc03d628d1cbbf01bc82"
+            "sha256": "0a86113d471ff3ec3a39839d70e8d4ba9c49a690dea161f10a26c96e79f78bbc"
         },
         {
             "path": "cli/tests/commands.test.js",
@@ -151,36 +211,88 @@
             "sha256": "ce32c37e42fb73ced351b34b3bfd1b08b49912bd1c018280aa28fd096644a114"
         },
         {
-            "path": "docs/index.de.md",
-            "sha256": "5259cfd7ebc5f6199021919dc8b38688f84c810f7cd0f76c03d5bdadfd82b207"
+            "path": "docs/README.de.md",
+            "sha256": "835378c45380cbbb97c9d31d424c26512bec020957d28858b3366d2f7bb2aaff"
         },
         {
-            "path": "docs/index.en.md",
-            "sha256": "bdc8ac01460140a76870b3f1c2be99abdd929d1a85f81911ee833e8ff243dcc9"
+            "path": "docs/README.en.md",
+            "sha256": "05977ad2da2d70070ecc794c77947aa64e2b1bb9a0b259d74b9859cd09d1cc16"
         },
         {
-            "path": "docs/index.id.md",
-            "sha256": "a951a6e696229224b08cefa179bb3aacd18e0dba5ab97f78b16d6d444fc0a092"
+            "path": "docs/README.id.md",
+            "sha256": "0c1683106acf10170621fbf036e720a2ca4ea2fb9d7aa55aa1bfbee85fa8ffa9"
         },
         {
-            "path": "docs/index.ja.md",
-            "sha256": "98c401a749a86d517820890e24d7537810bc5d018edc6b8a2fdc85f27da74144"
+            "path": "docs/README.ja.md",
+            "sha256": "ffe9083243597d7426c9e70ba50a6de76abbd61adb9205ce6e9d0b808b745a2f"
+        },
+        {
+            "path": "docs/TECHNICAL.de.md",
+            "sha256": "3726b648380a9cd234ec8ba4351a52ea9a372ed42703892f0c07b3e0a6f09152"
+        },
+        {
+            "path": "docs/TECHNICAL.en.md",
+            "sha256": "d97f8e9b776d7f52f20af16c3e434b2fdc31d95a4d2fb45dcad38c0eba4c1b03"
+        },
+        {
+            "path": "docs/TECHNICAL.id.md",
+            "sha256": "ec67693ff61127d67d8199c6044aa6d3fc04d44ec06884a98706ae1513f23a02"
+        },
+        {
+            "path": "docs/TECHNICAL.ja.md",
+            "sha256": "ecdf65dc015fc90f40b7f4bbac0877e99baf143e6801adcc68b85005c59d0966"
+        },
+        {
+            "path": "docs/USAGE.de.md",
+            "sha256": "f7bdc1e3924892072b872be882db4efe93ccf04ae9387594e24fe00521260614"
+        },
+        {
+            "path": "docs/USAGE.en.md",
+            "sha256": "b36f27dff99b83a5d0ba6262abf10b3039bcb6364e6c02a4db897f108ae02db4"
+        },
+        {
+            "path": "docs/USAGE.id.md",
+            "sha256": "a0b1518bee4fac910a45a8dced4e4f228fe454c3a183fcf3602b095ba63dfb0a"
+        },
+        {
+            "path": "docs/USAGE.ja.md",
+            "sha256": "f59a1e63b5976edcdfd575b4c745ba2c91521f63ca0b0a513d427faa6f843db0"
         },
         {
             "path": "package-lock.json",
-            "sha256": "6477df660ae38c646cd398b87f2786440af2bfd5fb54a75344a57d870aa161e2"
+            "sha256": "9755dda6a2c637dd1807f37651bd6e14372f4f650e23946d49ecf1ebb1f368c9"
         },
         {
             "path": "package.json",
-            "sha256": "c3501677b44be94cb9a1ba1171c8f5703680f4fadb5a621c9b6ace19f27f3a25"
+            "sha256": "f1dbf938ca05be539a0a620c47b584d4fa5e0a33cda0f0245707a734f40e1fad"
         },
         {
             "path": "routes.json",
-            "sha256": "abe442237d5cee456b9f36b72a9471413ebba1e1a8f858bced1d5f1478d63dff"
+            "sha256": "8290cde7f28bc744b292a42f4cb30e8532fa6203df665f9a983a22291f4f3e4e"
+        },
+        {
+            "path": "scripts/check-documentation.js",
+            "sha256": "71caca6a30dd37a017277534150c926860da6c332b9e1436e3cd8168d8e3d8ba"
         },
         {
             "path": "scripts/module-structure.js",
             "sha256": "63040fe6a01ba1c384b26a141ee0bb48bb0becc120bd8610ade8b916d49c13be"
+        },
+        {
+            "path": "scripts/reuse/documentation/content.js",
+            "sha256": "6c3b908aa8b13d825a4b5a6a139f9c6ceb5715b452beef16801a7e6ffe9ba82b"
+        },
+        {
+            "path": "scripts/reuse/documentation/markdown-layout.js",
+            "sha256": "dbd7cded89c168e4384a71708452429adba86b6aa509195df972e468f588807f"
+        },
+        {
+            "path": "scripts/reuse/documentation/structure.json",
+            "sha256": "ccd788ffd19e1f2215cae27848780d97feea1542191e98c339cf405e5a7be054"
+        },
+        {
+            "path": "scripts/reuse/documentation/validate.js",
+            "sha256": "f9914713575844b79e197c5c9a89afd1cc9908bcdcfef9e79b52e73ad0b8be7c"
         },
         {
             "path": "scripts/update-manifest-hashes.js",
@@ -188,11 +300,11 @@
         },
         {
             "path": "scripts/validate-manifest.js",
-            "sha256": "c1981f7bfb7842fc6536047a52839d2fdd79764dfd3924bf42a81843576272fe"
+            "sha256": "cebdc58c79876c62d8cc53f6a06e8b1945ff312d156170301cb930951097f744"
         },
         {
             "path": "tests/ambiguous-names.test.js",
-            "sha256": "d1496921f024d3f8e1532d5e79e6c397eed38dcc200172827b4c0b62b48f2fc0"
+            "sha256": "56327d73a6c156af7ee9ec4502604845c28d802650bc72178093b87d0385c1c4"
         },
         {
             "path": "tests/bootstrap.test.js",
@@ -200,11 +312,27 @@
         },
         {
             "path": "tests/documentation-convention.test.js",
-            "sha256": "6ae308568558dfbfa08669481240d0e86f33026981c29ba72664fafef7e5588d"
+            "sha256": "5814ef87370b42f297235ad00513fd8dea9c303f1a8916732589bd4b2c9c2807"
+        },
+        {
+            "path": "tests/fixtures/naming-cases.json",
+            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
         },
         {
             "path": "tests/structural-compliance.test.js",
             "sha256": "026e03e76290d99f321f3aa9bff08f9037d14283aa14678db4abacaf1bc0020a"
+        },
+        {
+            "path": "tooling/reuse/ambiguous-name-words.json",
+            "sha256": "1c181f2061b3a4c452a8f79045a9291a400b0e3247fc337cda5949f98d2d2d2e"
+        },
+        {
+            "path": "tooling/reuse/ambiguous-names.js",
+            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+        },
+        {
+            "path": "tooling/reuse/source-files.js",
+            "sha256": "2f2a2f0f28cac4757e1fd7e18577f845741aa419011022e77468fad8a4469705"
         },
         {
             "path": "tooling/scripts/lint-placeholder.mjs",
@@ -212,31 +340,31 @@
         },
         {
             "path": "tooling/scripts/lint-readable.mjs",
-            "sha256": "fff2e006b2709345baafe18b4147c00541cd3f83d78ff113bb82032f2abcb45f"
+            "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
         },
         {
             "path": "ui/activity-provider.js",
-            "sha256": "683cdcc0f584510626affe81020054eba35f960693a6fddd76e73c27cb306ea0"
+            "sha256": "18dd1fe7d20ce51b3bdcf317b21f68be019f81cddd627daacc895e77a713803b"
         },
         {
             "path": "ui/admin-section.js",
-            "sha256": "cb6994ea5a865d4dfac6fbd408cdd607e1f3a7aa7dac3422a0aad5aa3e11b3b1"
+            "sha256": "81e20b7f6dd678528ba271599d6102cf135d501af8206a0a8a8019f16924b97c"
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "9c7ab9a3222770c04d45207870d7129a923d32fbe17004d006053aee79cccabf"
+            "sha256": "9e2ea306294171535162fc8084d4175d94e737fd2a084a1f2d8e0a5b637bd460"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "33f52ac983afa6ea082b8651f8da9a41fb8625fe20c6a9f48bf746ae3d9bd836"
+            "sha256": "fe7f7f023e563a33c8d1b9ac19b6455beff5bd841321a850784ffff4559306be"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "f669fa8fc0925a09d75dc2e095012f3c6faa65acad1a3a15838de57db82ec909"
+            "sha256": "b536d70f526c2d775e1ea2fcfb44bdd315e0f52df775c9f31b82212335aed002"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "363b1b61175c7a988f2882ba6661d6549d838224e52c2a2fb1ecbdf63bd11cd2"
+            "sha256": "05c9f686ea4d9e6ff11d336ec21e87dd4373605e06fed5810d9e667c86b42d81"
         },
         {
             "path": "ui/reuse/escape-html.js",
@@ -260,7 +388,7 @@
         },
         {
             "path": "ui/styles/admin-section.css",
-            "sha256": "ea044e2118f4039dc05696fadc63f3f98783a1ef1a35456cb883cdcc7b030dba"
+            "sha256": "e61d95522ba9d335005e3d16aa0023c034ea3b812002948bda2e7dba27669d94"
         },
         {
             "path": "ui/tests/activity-provider.test.js",
@@ -268,7 +396,7 @@
         },
         {
             "path": "ui/tests/admin-contract.test.js",
-            "sha256": "520687fa03d65e76c6be411f9d6c72e4e8517ccd734b1836ed72521cd36a06e8"
+            "sha256": "1e8f62c9d6b5b70f948ce47243c57b3c302d811e44934cdb992877380b2925a3"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -277,6 +405,18 @@
         {
             "path": "ui/tests/module-boundaries.test.js",
             "sha256": "c3df957816d73a2438e1296e1ad0f5dc9081fe29de19ae4c7517cc98da3b834e"
+        },
+        {
+            "path": "ui/tests/tutorials.test.js",
+            "sha256": "2ccfc7a26c7d0d563e14fdfc5b233dd089017f527ef3d2b2ea04da820f456cbf"
+        },
+        {
+            "path": "ui/tutorials/plays.js",
+            "sha256": "0b4f62581546b0282f47db6b2da56bff98154486d2bc8aa0e620739ee7d35c9e"
+        },
+        {
+            "path": "ui/tutorials/provider.js",
+            "sha256": "484ecd9305538350db3f03dd4619dd763c5ea69e863bdd63a9c9462393ebd1f9"
         }
     ],
     "summary": "module.analytics.summary",
@@ -303,5 +443,10 @@
         "auth:requireAuth",
         "offline:outbox"
     ],
-    "license": "AGPL-3.0-or-later"
+    "license": "AGPL-3.0-or-later",
+    "documentation": {
+        "readme": "docs/README.en.md",
+        "usage": "docs/USAGE.en.md",
+        "technical": "docs/TECHNICAL.en.md"
+    }
 }

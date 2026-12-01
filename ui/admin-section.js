@@ -30,17 +30,17 @@ function buildBarChart(series, { i18n, escapeHtml }) {
 
     const gridLines = yLevels
         .map((value) => {
-            const yPos =
+            const verticalPosition =
                 paddingTop + barAreaHeight - (value / maxCount) * barAreaHeight;
-            return `<line x1="${paddingLeft}" y1="${yPos.toFixed(1)}" x2="${(chartWidth - paddingRight).toFixed(1)}" y2="${yPos.toFixed(1)}" class="analytics-chart-grid" />`;
+            return `<line x1="${paddingLeft}" y1="${verticalPosition.toFixed(1)}" x2="${(chartWidth - paddingRight).toFixed(1)}" y2="${verticalPosition.toFixed(1)}" class="analytics-chart-grid" />`;
         })
         .join("");
 
     const yLabels = yLevels
         .map((value) => {
-            const yPos =
+            const verticalPosition =
                 paddingTop + barAreaHeight - (value / maxCount) * barAreaHeight;
-            return `<text x="${paddingLeft - 4}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" class="analytics-chart-label">${value}</text>`;
+            return `<text x="${paddingLeft - 4}" y="${(verticalPosition + 4).toFixed(1)}" text-anchor="end" class="analytics-chart-label">${value}</text>`;
         })
         .join("");
 
@@ -269,18 +269,27 @@ export async function createAdminSection({
     let activeDays = 30;
     let isLoading = false;
 
-    let statsEl = null;
-    let chartEl = null;
-    let eventsEl = null;
-    let eventSummaryEl = null;
-    let applyBtn = null;
+    let statsElement = null;
+    let chartElement = null;
+    let eventsElement = null;
+    let eventSummaryElement = null;
+    let applyButton = null;
+    let sectionController;
 
-    async function fetchData(days) {
+    async function fetchData(days, signal) {
         const results = await Promise.allSettled([
-            apiFetch(`/api/v1/modules/analytics/metrics?days=${days}`),
-            apiFetch(`/api/v1/modules/analytics/series?days=${days}`),
-            apiFetch("/api/v1/modules/analytics/activity-log?limit=20"),
-            apiFetch(`/api/v1/modules/analytics/type-summary?days=${days}`),
+            apiFetch(`/api/v1/modules/analytics/metrics?days=${days}`, {
+                signal,
+            }),
+            apiFetch(`/api/v1/modules/analytics/series?days=${days}`, {
+                signal,
+            }),
+            apiFetch("/api/v1/modules/analytics/activity-log?limit=20", {
+                signal,
+            }),
+            apiFetch(`/api/v1/modules/analytics/type-summary?days=${days}`, {
+                signal,
+            }),
         ]);
         if (
             results.some(
@@ -288,26 +297,14 @@ export async function createAdminSection({
             )
         )
             throw new Error("analytics_request_failed");
-        const [metricsRes, seriesRes, eventsRes, summaryRes] = results.map(
-            (result) => (result.status === "fulfilled" ? result.value : null),
+        const [metrics, series, events, summary] = await Promise.all(
+            results.map((result) => result.value.json()),
         );
-
-        if (metricsRes?.ok) {
-            const payload = await metricsRes.json();
-            metricsData = payload.data ?? null;
-        }
-        if (seriesRes?.ok) {
-            const payload = await seriesRes.json();
-            seriesData = payload.data ?? [];
-        }
-        if (eventsRes?.ok) {
-            const payload = await eventsRes.json();
-            eventsData = payload.data ?? [];
-        }
-        if (summaryRes?.ok) {
-            const payload = await summaryRes.json();
-            eventSummaryData = payload.data ?? null;
-        }
+        signal?.throwIfAborted();
+        metricsData = metrics.data ?? null;
+        seriesData = series.data ?? [];
+        eventsData = events.data ?? [];
+        eventSummaryData = summary.data ?? null;
     }
 
     function reportFailure(error) {
@@ -348,60 +345,100 @@ export async function createAdminSection({
     }
 
     function updateView() {
-        if (statsEl instanceof HTMLElement) {
-            statsEl.innerHTML = renderStats();
+        if (statsElement instanceof HTMLElement) {
+            statsElement.innerHTML = renderStats();
         }
-        if (chartEl instanceof HTMLElement) {
-            chartEl.innerHTML = renderChart();
+        if (chartElement instanceof HTMLElement) {
+            chartElement.innerHTML = renderChart();
         }
-        if (eventsEl instanceof HTMLElement) {
-            eventsEl.innerHTML = renderEvents();
+        if (eventsElement instanceof HTMLElement) {
+            eventsElement.innerHTML = renderEvents();
         }
-        if (eventSummaryEl instanceof HTMLElement) {
-            eventSummaryEl.innerHTML = renderEventSummary();
+        if (eventSummaryElement instanceof HTMLElement) {
+            eventSummaryElement.innerHTML = renderEventSummary();
         }
     }
 
-    function bindSection(rootEl) {
-        statsEl = rootEl.querySelector(".analytics-stats");
-        chartEl = rootEl.querySelector(".analytics-chart-wrap");
-        eventsEl = rootEl.querySelector(".analytics-events-wrap");
-        eventSummaryEl = rootEl.querySelector(".analytics-event-summary-wrap");
-        applyBtn = rootEl.querySelector(".analytics-apply");
+    function bindSection(rootElement) {
+        unbindSection();
+        const controller = new AbortController();
+        sectionController = controller;
+        statsElement = rootElement.querySelector(".analytics-stats");
+        chartElement = rootElement.querySelector(".analytics-chart-wrap");
+        eventsElement = rootElement.querySelector(".analytics-events-wrap");
+        eventSummaryElement = rootElement.querySelector(
+            ".analytics-event-summary-wrap",
+        );
+        applyButton = rootElement.querySelector(".analytics-apply");
 
-        const rangeSelect = rootEl.querySelector('[name="analyticsRange"]');
+        const rangeSelect = rootElement.querySelector(
+            '[name="analyticsRange"]',
+        );
 
         if (rangeSelect instanceof HTMLSelectElement) {
             rangeSelect.value = String(activeDays);
         }
 
-        if (applyBtn instanceof HTMLButtonElement) {
-            applyBtn.addEventListener("click", async () => {
-                if (isLoading) return;
-                if (rangeSelect instanceof HTMLSelectElement) {
-                    activeDays = parseDays(rangeSelect.value, 30);
-                }
-                isLoading = true;
-                applyBtn.disabled = true;
-                try {
-                    await fetchData(activeDays);
-                    updateView();
-                } catch (error) {
-                    reportFailure(error);
-                } finally {
-                    isLoading = false;
-                    applyBtn.disabled = false;
-                }
-            });
+        if (applyButton instanceof HTMLButtonElement) {
+            const button = applyButton;
+            controller.signal.addEventListener(
+                "abort",
+                () => {
+                    button.disabled = false;
+                    if (rangeSelect instanceof HTMLSelectElement)
+                        rangeSelect.disabled = false;
+                },
+                { once: true },
+            );
+            button.addEventListener(
+                "click",
+                async () => {
+                    if (isLoading) return;
+                    const days =
+                        rangeSelect instanceof HTMLSelectElement
+                            ? parseDays(rangeSelect.value, 30)
+                            : activeDays;
+                    isLoading = true;
+                    button.disabled = true;
+                    if (rangeSelect instanceof HTMLSelectElement)
+                        rangeSelect.disabled = true;
+                    try {
+                        await fetchData(days, controller.signal);
+                        controller.signal.throwIfAborted();
+                        activeDays = days;
+                        updateView();
+                        rootElement
+                            .querySelector(".analytics-filter-row")
+                            ?.dispatchEvent(
+                                new CustomEvent("analytics:reportUpdated", {
+                                    detail: { days },
+                                }),
+                            );
+                    } catch (error) {
+                        if (!controller.signal.aborted) reportFailure(error);
+                    } finally {
+                        if (sectionController === controller) {
+                            isLoading = false;
+                            button.disabled = false;
+                            if (rangeSelect instanceof HTMLSelectElement)
+                                rangeSelect.disabled = false;
+                        }
+                    }
+                },
+                { signal: controller.signal },
+            );
         }
     }
 
     function unbindSection() {
-        statsEl = null;
-        chartEl = null;
-        eventsEl = null;
-        eventSummaryEl = null;
-        applyBtn = null;
+        sectionController?.abort();
+        sectionController = undefined;
+        isLoading = false;
+        statsElement = null;
+        chartElement = null;
+        eventsElement = null;
+        eventSummaryElement = null;
+        applyButton = null;
     }
 
     return {
@@ -449,8 +486,8 @@ export async function createAdminSection({
                     `,
                 },
             ],
-            onRender: (rootEl) => {
-                bindSection(rootEl);
+            onRender: (rootElement) => {
+                bindSection(rootElement);
             },
             onUnmount: () => {
                 unbindSection();
