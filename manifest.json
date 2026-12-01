@@ -344,7 +344,7 @@
         },
         {
             "path": "ui/activity-provider.js",
-            "sha256": "18dd1fe7d20ce51b3bdcf317b21f68be019f81cddd627daacc895e77a713803b"
+            "sha256": "318b8d11989ac4cceda58169db9ea473300fc027cd634b292fd67b812c3c15b1"
         },
         {
             "path": "ui/admin-section.js",

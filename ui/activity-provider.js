@@ -33,7 +33,7 @@ export function mountProvider(ctx) {
         try {
             payload = await response.json();
         } catch (error) {
-            log?.("error", "Analytics delivery returned invalid JSON.", {
+            log?.("error", "analytics_delivery_invalid_json", {
                 component: "analytics",
                 operation: "parseDeliveryResponse",
                 responseStatus: response.status,
