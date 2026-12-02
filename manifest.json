@@ -2,7 +2,7 @@
     "id": "analytics",
     "uuid": "e10c016f-8a15-5ec2-8188-c1657dfbe829",
     "name": "module.analytics.name",
-    "version": "2.2.17",
+    "version": "2.2.18",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [],
@@ -228,19 +228,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "8303e597c7476be198104be8ae231a1f9753e1559e77d7ea8ca7806e178030bd"
+            "sha256": "3726b648380a9cd234ec8ba4351a52ea9a372ed42703892f0c07b3e0a6f09152"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "bbdec573fc77b88945b77bdd0f99b9009b3e5b32d7fc827d5021cab1c6dcea21"
+            "sha256": "d97f8e9b776d7f52f20af16c3e434b2fdc31d95a4d2fb45dcad38c0eba4c1b03"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "47b3135f3874e78d7124faafd9234d0f20f3a8136f046dd58efa76f7beb614ed"
+            "sha256": "ec67693ff61127d67d8199c6044aa6d3fc04d44ec06884a98706ae1513f23a02"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "e903186a8b345c5bcd26b1fb4df3d80a4d329058987fbc1f9dcb1cc68a0c7602"
+            "sha256": "ecdf65dc015fc90f40b7f4bbac0877e99baf143e6801adcc68b85005c59d0966"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -260,11 +260,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "18ade2b71e61ac0e0fbb59e7ba0f825e4d2d18a92c242ed0ccb77f3797c689f8"
+            "sha256": "9755dda6a2c637dd1807f37651bd6e14372f4f650e23946d49ecf1ebb1f368c9"
         },
         {
             "path": "package.json",
-            "sha256": "5ab41488d278dbed6526257fd77b1e8542ffbec889f3e365288cd7950c9b0727"
+            "sha256": "f1dbf938ca05be539a0a620c47b584d4fa5e0a33cda0f0245707a734f40e1fad"
         },
         {
             "path": "routes.json",
@@ -344,7 +344,7 @@
         },
         {
             "path": "ui/activity-provider.js",
-            "sha256": "24ece1e519f06901a6ca0f7f57af67d31fa66c2cd9eb0d731c053c059843c757"
+            "sha256": "318b8d11989ac4cceda58169db9ea473300fc027cd634b292fd67b812c3c15b1"
         },
         {
             "path": "ui/admin-section.js",
@@ -392,7 +392,7 @@
         },
         {
             "path": "ui/tests/activity-provider.test.js",
-            "sha256": "0faceaec5a26335ec90a211fcf0e4c9bbf771dd7b1bdd388ea67b08e9c834520"
+            "sha256": "c8408bdd39f30166788ec623bd09ae7ba726caf9f104602fe6005d0e9db981bf"
         },
         {
             "path": "ui/tests/admin-contract.test.js",

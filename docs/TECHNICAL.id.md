@@ -117,6 +117,10 @@ Hook `analytics:deleteAccountActivity` yang terikat siklus hidup memperluas `dep
 
 Latihan rentang waktu mencakup pemilihan rentang dan menekan Segarkan. Tutorial hanya berlanjut setelah semua permintaan laporan dan penguraian respons berhasil serta laporan ditampilkan. Mengubah pilihan saja, permintaan yang gagal, atau menutup bagian tidak melanjutkan tutorial. Setelah penyegaran gagal, kontrol dapat digunakan untuk mencoba lagi; selama penyegaran berlangsung, pilihan rentang dan tombol Segarkan dinonaktifkan sementara.
 
+### Validasi Respons Pengiriman
+
+Analytics hanya mengakui aktivitas antrean setelah menerima respons JSON berhasil tanpa pengalihan yang memuat ID peristiwa tersimpan. HTML, isi kosong atau tidak valid, serta ID yang hilang menghasilkan kesalahan pengiriman kelas 502 yang dapat dicoba ulang, mempertahankan identitas peristiwa asli untuk upaya berikutnya. JSON tidak valid dicatat dengan metadata status yang aman; isi respons tidak pernah dicatat.
+
 ## Keamanan
 
 Pelaporan agregat memerlukan otorisasi administrator. Penerimaan aktivitas terautentikasi menentukan identitas dari klaim terverifikasi dan menerima metadata aman terbatas. Laporan memakai digest akun, bukan pengenal mentah. Retensi serta penghapusan hanya berlaku pada peristiwa modul dan mempertahankan data akun serta aplikasi lain.

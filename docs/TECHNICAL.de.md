@@ -107,6 +107,10 @@ Der lebenszyklusgebundene Hook `analytics:deleteAccountActivity` erweitert `depr
 
 Die Übung zum Berichtszeitraum umfasst die Auswahl eines Zeitraums und das Klicken auf Aktualisieren. Sie wird erst fortgesetzt, wenn alle Berichtsabfragen und das Einlesen der Antworten erfolgreich abgeschlossen sind und der Bericht angezeigt wird. Allein das Ändern der Auswahl, eine fehlgeschlagene Anfrage oder das Schließen des Abschnitts setzt die Übung nicht fort. Nach Fehlern stehen die Bedienelemente für einen erneuten Versuch bereit; während der Aktualisierung sind Zeitraum und Aktualisieren vorübergehend deaktiviert.
 
+### Zustellantworten prüfen
+
+Analytics bestätigt vorgemerkte Aktivitäten erst nach einer erfolgreichen JSON-Antwort ohne Weiterleitung, die die gespeicherte Ereignis-ID enthält. HTML, leere oder ungültige Inhalte und fehlende IDs erzeugen einen wiederholbaren Zustellfehler der Klasse 502; die ursprüngliche Ereignisidentität bleibt für einen späteren Versuch erhalten. Ungültiges JSON wird mit sicheren Statusmetadaten protokolliert; Antwortinhalte werden niemals protokolliert.
+
 ## Sicherheit
 
 Aggregierte Berichte benötigen Administratorrechte. Authentifizierte Aktivität erhält ihre Identität aus geprüften Claims und akzeptiert nur begrenzte sichere Metadaten. Berichte verwenden Kontodigests statt roher Kennungen. Aufbewahrung und Löschung betreffen nur eigene Ereignisse und bewahren fremde Konto- und Anwendungsdaten.

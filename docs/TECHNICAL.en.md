@@ -107,6 +107,10 @@ The scoped `analytics:deleteAccountActivity` hook extends `deprovision-user` at 
 
 The reporting-window exercise covers both choosing a range and pressing Refresh. It advances only after all report requests and response parsing succeed and the report is rendered. Changing the selector alone, a failed request or closing the section cannot advance it. Failed refreshes leave the controls available for retry; active refreshes temporarily disable the range and Refresh controls.
 
+### Validate Delivery Responses
+
+Analytics acknowledges queued activity only after a successful, non-redirected JSON response containing the stored event ID. HTML, empty or malformed bodies and missing IDs produce a retryable 502-class delivery error, preserving the original event identity for a later attempt. Invalid JSON is logged with safe status metadata; response bodies are never logged.
+
 ## Security
 
 Aggregate reporting requires administrator authorization. Authenticated activity ingestion derives identity from verified claims and accepts only bounded safe metadata. Reports use account digests instead of raw account identifiers. Retention and deletion apply only to the module’s events, preserving unrelated account and application records.
