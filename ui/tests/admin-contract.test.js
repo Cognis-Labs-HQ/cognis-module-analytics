@@ -23,7 +23,7 @@ const { createAdminSection } = await import("../admin-section.js");
 
 function dependencies(apiFetch, notices = []) {
     return {
-        i18n: { t: (key) => key },
+        i18n: { translate: (key) => key },
         apiFetch,
         escapeHtml: String,
         formatTimestamp: String,

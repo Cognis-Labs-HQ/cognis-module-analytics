@@ -2,7 +2,7 @@
     "id": "analytics",
     "uuid": "e10c016f-8a15-5ec2-8188-c1657dfbe829",
     "name": "module.analytics.name",
-    "version": "2.2.17",
+    "version": "2.2.18",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": [],
@@ -16,7 +16,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "c22011cfab92a651e8e71b8bb6a79667bf35ceba3758fcfefde76dff9696b159"
+            "sha256": "01d265e55a2a16ca995a9f485c41732b6d5942dc5834bb85eb535a6a9226e470"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -260,11 +260,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "18ade2b71e61ac0e0fbb59e7ba0f825e4d2d18a92c242ed0ccb77f3797c689f8"
+            "sha256": "9755dda6a2c637dd1807f37651bd6e14372f4f650e23946d49ecf1ebb1f368c9"
         },
         {
             "path": "package.json",
-            "sha256": "5ab41488d278dbed6526257fd77b1e8542ffbec889f3e365288cd7950c9b0727"
+            "sha256": "f1dbf938ca05be539a0a620c47b584d4fa5e0a33cda0f0245707a734f40e1fad"
         },
         {
             "path": "routes.json",
@@ -304,7 +304,7 @@
         },
         {
             "path": "tests/ambiguous-names.test.js",
-            "sha256": "56327d73a6c156af7ee9ec4502604845c28d802650bc72178093b87d0385c1c4"
+            "sha256": "2cc779930795f9e38e522c74eb64391a11ddfdd0b20b032670faf848949417fd"
         },
         {
             "path": "tests/bootstrap.test.js",
@@ -316,7 +316,7 @@
         },
         {
             "path": "tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+            "sha256": "296260f50d95cd2e0afae881f24099882564a647be84859ac66225c671dc7d32"
         },
         {
             "path": "tests/structural-compliance.test.js",
@@ -328,7 +328,7 @@
         },
         {
             "path": "tooling/reuse/ambiguous-names.js",
-            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+            "sha256": "0212e2223a8d28f31c2406ea48b09bbfa4ca3719d17eab3606a7cc38f5685e1e"
         },
         {
             "path": "tooling/reuse/source-files.js",
@@ -348,7 +348,7 @@
         },
         {
             "path": "ui/admin-section.js",
-            "sha256": "81e20b7f6dd678528ba271599d6102cf135d501af8206a0a8a8019f16924b97c"
+            "sha256": "cfcc695b2bf27aed6b42dc4fa8e3f9cec51e0f1f0a8e4a34159ef696ee366002"
         },
         {
             "path": "ui/languages/de/strings.xml",
@@ -376,7 +376,7 @@
         },
         {
             "path": "ui/reuse/i18n.js",
-            "sha256": "3136f9cc66740df33cf80b6cb2c9c51f42daaf01bc9187bb164582b4ff6ebdc5"
+            "sha256": "c4ad02c44365c598c3fdbbf9be69a2fd2d102f2cb5b6908a9b08ac3b62c71c61"
         },
         {
             "path": "ui/reuse/resources.js",
@@ -385,6 +385,10 @@
         {
             "path": "ui/reuse/timestamp.js",
             "sha256": "b821eb636df54196c0db2ccb087372a0289816974240bdbc256eb1d7c7370565"
+        },
+        {
+            "path": "ui/reuse/translation-resolver.js",
+            "sha256": "f2f59a4b66f5532d9c609ff728ad3e02f743c0f67cc48897da041a4b7cb1b8e3"
         },
         {
             "path": "ui/styles/admin-section.css",
@@ -396,7 +400,7 @@
         },
         {
             "path": "ui/tests/admin-contract.test.js",
-            "sha256": "1e8f62c9d6b5b70f948ce47243c57b3c302d811e44934cdb992877380b2925a3"
+            "sha256": "a2fa6232cfc0bbec21507c847af55bba2ad3bc4288579ba5daeeaf9aa57c5133"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -405,6 +409,10 @@
         {
             "path": "ui/tests/module-boundaries.test.js",
             "sha256": "c3df957816d73a2438e1296e1ad0f5dc9081fe29de19ae4c7517cc98da3b834e"
+        },
+        {
+            "path": "ui/tests/translation-resolver.test.js",
+            "sha256": "a029abc5328911dcfc391751f640e0aaf34ada97770185c9920abe0a92b0e336"
         },
         {
             "path": "ui/tests/tutorials.test.js",

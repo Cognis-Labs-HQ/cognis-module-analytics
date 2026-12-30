@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { importReuseModule, uiCtx } from "./reuse/resources.js";
 import { formatDateTime } from "./reuse/timestamp.js";
 import { formatTemplate } from "./reuse/format-template.js";
@@ -10,7 +11,7 @@ function parseDays(value, fallback = 30) {
 
 function buildBarChart(series, { i18n, escapeHtml }) {
     if (!series.length) {
-        return `<p class="analytics-empty">${i18n.t("module.analytics.admin.chart.no.data")}</p>`;
+        return `<p class="analytics-empty">${i18n.translate("module.analytics.admin.chart.no.data")}</p>`;
     }
 
     const chartWidth = 600;
@@ -101,7 +102,7 @@ function buildBarChart(series, { i18n, escapeHtml }) {
 
 function buildStatCards(metrics, { i18n }) {
     if (!metrics) {
-        return `<p class="analytics-empty">${i18n.t("module.analytics.admin.loading")}</p>`;
+        return `<p class="analytics-empty">${i18n.translate("module.analytics.admin.loading")}</p>`;
     }
 
     const roleOrder = ["owner", "admin", "moderator", "teacher", "user"];
@@ -119,7 +120,7 @@ function buildStatCards(metrics, { i18n }) {
                 metrics.totalUsers > 0
                     ? Math.round((count / metrics.totalUsers) * 100)
                     : 0;
-            const roleLabel = i18n.t(`ui.reuse.role_${role}`) || role;
+            const roleLabel = i18n.translate(`ui.reuse.role_${role}`) || role;
             return `
           <div class="analytics-role-row">
             <span class="analytics-role-name">${roleLabel}</span>
@@ -133,7 +134,7 @@ function buildStatCards(metrics, { i18n }) {
         .join("");
 
     const newUsersDaysLabel = formatTemplate(
-        i18n.t("module.analytics.admin.stat.new.users.days"),
+        i18n.translate("module.analytics.admin.stat.new.users.days"),
         { days: metrics.days },
     );
 
@@ -141,23 +142,23 @@ function buildStatCards(metrics, { i18n }) {
       <div class="analytics-stat-cards">
         <div class="analytics-stat-card">
           <span class="analytics-stat-value">${metrics.totalUsers}</span>
-          <span class="analytics-stat-label">${i18n.t("module.analytics.admin.stat.total.users")}</span>
+          <span class="analytics-stat-label">${i18n.translate("module.analytics.admin.stat.total.users")}</span>
         </div>
         <div class="analytics-stat-card">
           <span class="analytics-stat-value">${metrics.activationRate}%</span>
-          <span class="analytics-stat-label">${i18n.t("module.analytics.admin.stat.activation.rate")}</span>
+          <span class="analytics-stat-label">${i18n.translate("module.analytics.admin.stat.activation.rate")}</span>
         </div>
         <div class="analytics-stat-card">
           <span class="analytics-stat-value">${metrics.enabledUsers}</span>
-          <span class="analytics-stat-label">${i18n.t("module.analytics.admin.stat.enabled.users")}</span>
+          <span class="analytics-stat-label">${i18n.translate("module.analytics.admin.stat.enabled.users")}</span>
         </div>
         <div class="analytics-stat-card analytics-stat-card--attention">
           <span class="analytics-stat-value">${metrics.dormantUsers30d}</span>
-          <span class="analytics-stat-label">${i18n.t("module.analytics.admin.stat.dormant.30d")}</span>
+          <span class="analytics-stat-label">${i18n.translate("module.analytics.admin.stat.dormant.30d")}</span>
         </div>
         <div class="analytics-stat-card">
           <span class="analytics-stat-value">${metrics.activeUsers7d}</span>
-          <span class="analytics-stat-label">${i18n.t("module.analytics.admin.stat.active.7d")}</span>
+          <span class="analytics-stat-label">${i18n.translate("module.analytics.admin.stat.active.7d")}</span>
         </div>
         <div class="analytics-stat-card">
           <span class="analytics-stat-value">${metrics.newUsersDays}</span>
@@ -170,7 +171,7 @@ function buildStatCards(metrics, { i18n }) {
 
 function buildEventSummary(summary, { i18n, escapeHtml }) {
     if (!summary || summary.total === 0) {
-        return `<p class="analytics-empty">${i18n.t("module.analytics.admin.events.empty")}</p>`;
+        return `<p class="analytics-empty">${i18n.translate("module.analytics.admin.events.empty")}</p>`;
     }
     const peak = Math.max(...summary.byType.map((item) => item.count), 1);
     const rows = summary.byType
@@ -187,8 +188,8 @@ function buildEventSummary(summary, { i18n, escapeHtml }) {
         .join("");
     return `
       <div class="analytics-summary-totals">
-        <span><strong>${summary.total}</strong> ${i18n.t("module.analytics.admin.events.total")}</span>
-        <span><strong>${summary.uniqueActors}</strong> ${i18n.t("module.analytics.admin.events.unique.actors")}</span>
+        <span><strong>${summary.total}</strong> ${i18n.translate("module.analytics.admin.events.total")}</span>
+        <span><strong>${summary.uniqueActors}</strong> ${i18n.translate("module.analytics.admin.events.unique.actors")}</span>
       </div>
       <div class="analytics-event-types">${rows}</div>
     `;
@@ -196,7 +197,7 @@ function buildEventSummary(summary, { i18n, escapeHtml }) {
 
 function buildEventsSection(events, { i18n, escapeHtml, formatTimestamp }) {
     if (!events.length) {
-        return `<p class="analytics-empty">${i18n.t("module.analytics.admin.events.empty")}</p>`;
+        return `<p class="analytics-empty">${i18n.translate("module.analytics.admin.events.empty")}</p>`;
     }
 
     const rows = events
@@ -204,11 +205,11 @@ function buildEventsSection(events, { i18n, escapeHtml, formatTimestamp }) {
             const timestamp = formatDateTime(
                 event.created_at,
                 formatTimestamp,
-                i18n.t("module.analytics.admin.events.unknown.time"),
+                i18n.translate("module.analytics.admin.events.unknown.time"),
             );
             const accountLabel = event.account_id
                 ? escapeHtml(String(event.account_id))
-                : i18n.t("module.analytics.admin.events.system");
+                : i18n.translate("module.analytics.admin.events.system");
             return `
           <tr class="analytics-events-row">
             <td class="analytics-events-cell analytics-events-cell--type">${escapeHtml(event.event_type)}</td>
@@ -223,9 +224,9 @@ function buildEventsSection(events, { i18n, escapeHtml, formatTimestamp }) {
       <table class="analytics-events-table">
         <thead>
           <tr>
-            <th class="analytics-events-cell">${i18n.t("module.analytics.admin.events.col.type")}</th>
-            <th class="analytics-events-cell">${i18n.t("module.analytics.admin.events.col.actor")}</th>
-            <th class="analytics-events-cell">${i18n.t("module.analytics.admin.events.col.time")}</th>
+            <th class="analytics-events-cell">${i18n.translate("module.analytics.admin.events.col.type")}</th>
+            <th class="analytics-events-cell">${i18n.translate("module.analytics.admin.events.col.actor")}</th>
+            <th class="analytics-events-cell">${i18n.translate("module.analytics.admin.events.col.time")}</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -252,12 +253,13 @@ function buildEventsSection(events, { i18n, escapeHtml, formatTimestamp }) {
  * @returns {{ id: string, label: string, dataReady: Promise<void>, subComposerOptions: object }}
  */
 export async function createAdminSection({
-    i18n,
+    i18n: hostI18n,
     apiFetch,
     escapeHtml,
     showToast,
     formatTimestamp,
 }) {
+    const i18n = normalizeTranslationResolver(hostI18n);
     const { ensurePageStylesheet } = await importReuseModule("page-styles.js");
     await ensurePageStylesheet(
         "/static/modules/analytics/styles/admin-section.css",
@@ -317,7 +319,7 @@ export async function createAdminSection({
                 errorName: error.name,
             },
         );
-        showToast(i18n.t("module.analytics.admin.fetch.failed"), {
+        showToast(i18n.translate("module.analytics.admin.fetch.failed"), {
             variant: "error",
         });
     }
@@ -443,43 +445,43 @@ export async function createAdminSection({
 
     return {
         id: "analytics",
-        label: i18n.t("module.analytics.admin.label"),
+        label: i18n.translate("module.analytics.admin.label"),
         dataReady,
         subComposerOptions: {
             allowCustomization: false,
             preferenceKey: "administration-analytics-layout",
-            heading: i18n.t("module.analytics.admin.heading"),
+            heading: i18n.translate("module.analytics.admin.heading"),
             elements: [
                 {
                     id: "analytics-content",
-                    label: i18n.t("module.analytics.admin.label"),
+                    label: i18n.translate("module.analytics.admin.label"),
                     pinned: true,
                     render: () => `
                       <section class="analytics-panel">
                         <div class="analytics-filter-row">
                           <label class="analytics-filter">
-                            ${i18n.t("module.analytics.admin.filter.time.range")}
+                            ${i18n.translate("module.analytics.admin.filter.time.range")}
                             <select name="analyticsRange" class="theme-select">
-                              <option value="7">${i18n.t("module.analytics.admin.filter.days.7")}</option>
-                              <option value="30">${i18n.t("module.analytics.admin.filter.days.30")}</option>
-                              <option value="90">${i18n.t("module.analytics.admin.filter.days.90")}</option>
+                              <option value="7">${i18n.translate("module.analytics.admin.filter.days.7")}</option>
+                              <option value="30">${i18n.translate("module.analytics.admin.filter.days.30")}</option>
+                              <option value="90">${i18n.translate("module.analytics.admin.filter.days.90")}</option>
                             </select>
                           </label>
                           <button type="button" class="btn-confirm btn-animated analytics-apply">
-                            ${i18n.t("ui.reuse.refresh")}
+                            ${i18n.translate("ui.reuse.refresh")}
                           </button>
                         </div>
                         <div class="analytics-stats">${renderStats()}</div>
                         <div class="analytics-chart-section">
-                          <h4 class="analytics-chart-title">${i18n.t("module.analytics.admin.chart.registrations.title")}</h4>
+                          <h4 class="analytics-chart-title">${i18n.translate("module.analytics.admin.chart.registrations.title")}</h4>
                           <div class="analytics-chart-wrap">${renderChart()}</div>
                         </div>
                         <div class="analytics-events-section">
-                          <h4 class="analytics-events-title">${i18n.t("module.analytics.admin.events.summary.title")}</h4>
+                          <h4 class="analytics-events-title">${i18n.translate("module.analytics.admin.events.summary.title")}</h4>
                           <div class="analytics-event-summary-wrap">${renderEventSummary()}</div>
                         </div>
                         <div class="analytics-events-section">
-                          <h4 class="analytics-events-title">${i18n.t("module.analytics.admin.events.title")}</h4>
+                          <h4 class="analytics-events-title">${i18n.translate("module.analytics.admin.events.title")}</h4>
                           <div class="analytics-events-wrap">${renderEvents()}</div>
                         </div>
                       </section>
